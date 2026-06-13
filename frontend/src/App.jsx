@@ -1,0 +1,6 @@
+import {useState} from 'react'
+import Dashboard from './components/Dashboard'
+import Generator from './components/CampaignGenerator'
+import List from './components/CampaignsList'
+export default function App(){const [tab,setTab] = useState('dashboard')
+return(<div className="min-h-screen bg-gray-50"><header className="bg-white shadow sticky top-0 z-50"><div className="max-w-7xl mx-auto px-4 py-4 flex items-center gap-2"><span className="text-2xl">🚀</span><h1 className="text-2xl font-bold">AI Meta Ads Manager</h1></div></header><nav className="bg-white border-b"><div className="max-w-7xl mx-auto px-4 flex gap-8">{[{k:'dashboard',l:'📊 Dashboard'},{k:'generator',l:'✨ Generate'},{k:'campaigns',l:'📋 Campaigns'}].map(t=><button key={t.k} onClick={()=>setTab(t.k)} className={`py-4 px-2 border-b-2 font-medium text-sm ${tab===t.k?'border-blue-600 text-blue-600':'border-transparent text-gray-600'}`}>{t.l}</button>)}</div></nav><main className="max-w-7xl mx-auto px-4 py-8">{tab==='dashboard'&&<Dashboard/>}{tab==='generator'&&<Generator/>}{tab==='campaigns'&&<List/>}</main></div>)}
